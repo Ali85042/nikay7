@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3b1426">
+<title>Ein Brief für dich ♡</title>
+<style>
+:root { --rose:#e8a9b9; --wine:#3b1426; --cream:#fff5e9; }
+* { box-sizing:border-box; }
+html, body { margin:0; min-height:100%; }
+body {
+  min-height:100dvh; color:var(--cream);
+  font-family: Georgia, "Times New Roman", serif;
+  background: radial-gradient(ellipse at top, #71354c 0%, #3b1426 48%, #210b16 100%);
+  display:flex; align-items:center; justify-content:center;
+  padding: max(18px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+           max(18px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+}
+main { width:100%; max-width:620px; text-align:center; }
+.heart { color:#f4bdcc; font-size:clamp(24px, 6vw, 36px); margin-bottom:8px; }
+h1 { font-weight:normal; font-size:clamp(25px, 7vw, 38px); margin:0 0 10px; }
+.subtitle { color:#f2d5dd; font-size:clamp(14px, 3.8vw, 17px); margin:0 0 24px; }
+.panel {
+  background:rgba(255,244,235,.08); border:1px solid rgba(255,220,230,.25);
+  border-radius:22px; padding:clamp(20px, 5vw, 30px);
+  box-shadow:0 16px 45px rgba(0,0,0,.24); backdrop-filter:blur(8px);
+}
+label { display:block; font-size:17px; margin-bottom:12px; }
+input {
+  display:block; width:100%; min-height:48px; border-radius:12px;
+  border:1px solid #dca5b5; background:#fff8f1; color:#351321;
+  font-size:18px; text-align:center; padding:12px; outline:none;
+}
+button {
+  width:100%; min-height:48px; margin-top:14px; border:0; border-radius:12px;
+  background:linear-gradient(135deg,#f3c4d0,#d98da6); color:#381526;
+  font: bold 16px Georgia,serif; cursor:pointer;
+}
+#error { color:#ffd2df; min-height:24px; margin:12px 0 0; font-size:14px; }
+#letterSection { display:none; margin-top:18px; }
+.scroll-wrap { position:relative; width:min(100%, 560px); margin:0 auto; }
+.scroll-img { display:block; width:100%; height:auto; }
+.letter-text {
+  position:absolute; inset:12% 13% 11%;
+  color:#59391e; overflow:auto; overscroll-behavior:contain;
+  text-align:left; padding:5px 4px; white-space:pre-wrap;
+  font-size:clamp(13px, 3.5vw, 17px); line-height:1.55;
+  scrollbar-width:thin;
+}
+.letter-text h2 { text-align:center; font-size:1.35em; font-weight:normal; margin:0 0 14px; }
+.signature { text-align:right; margin-top:20px; font-style:italic; }
+.footer { color:#e7bdca; font-size:13px; margin:20px 0 0; }
+@media (max-height:650px) {
+  body { align-items:flex-start; }
+  .subtitle { margin-bottom:14px; }
+  .panel { padding:18px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="heart" aria-hidden="true">♡</div>
+  <h1>Ein Brief nur für dich</h1>
+  <p class="subtitle">Ein kleines Geheimnis, das von Herzen kommt.</p>
+
+  <section class="panel" id="passwordPanel">
+    <label for="password">Gib unser kleines Passwort ein ♡</label>
+    <input id="password" type="password" autocomplete="off" placeholder="Passwort" aria-label="Passwort">
+    <button id="unlock">Brief öffnen</button>
+    <p id="error" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="letterSection" aria-live="polite">
+    <div class="scroll-wrap">
+      <img class="scroll-img" src="schriftrolle.jpeg" alt="Eine romantische, verzierte Schriftrolle">
+      <article class="letter-text">
+        <h2>Für mein Lieblingsmädchen ♡</h2>
+        <!-- DEINEN BRIEFTEXT HIER EINTRAGEN: Ersetze den Beispieltext zwischen den Markierungen. -->
+        Hey du wundervoller Mensch,
+
+        hier kommt dein persönlicher Brief. Schreib an dieser Stelle alles hinein, was du ihr sagen möchtest — deine lieben Worte, Erinnerungen und Wünsche.
+
+        Du kannst mehrere Absätze machen, indem du einfach Leerzeilen einfügst.
+
+        <!-- ENDE DEINES BRIEFTEXTES -->
+        <div class="signature">In Liebe, ♡</div>
+      </article>
+    </div>
+    <p class="footer">Mit ganz viel Liebe für dich ♡</p>
+  </section>
+</main>
+<script>
+const acceptedPasswords = ["delemin", "Delemin", "DELEMIN"];
+const input = document.getElementById("password");
+const error = document.getElementById("error");
+function unlockLetter() {
+  // Akzeptiert genau die drei gewünschten Schreibweisen.
+  if (acceptedPasswords.includes(input.value.trim())) {
+    document.getElementById("passwordPanel").style.display = "none";
+    document.getElementById("letterSection").style.display = "block";
+    error.textContent = "";
+  } else {
+    error.textContent = "Das Passwort stimmt noch nicht. Versuch es noch einmal ♡";
+    input.value = "";
+    input.focus();
+  }
+}
+document.getElementById("unlock").addEventListener("click", unlockLetter);
+input.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") unlockLetter();
+});
+</script>
+</body>
+</html>
